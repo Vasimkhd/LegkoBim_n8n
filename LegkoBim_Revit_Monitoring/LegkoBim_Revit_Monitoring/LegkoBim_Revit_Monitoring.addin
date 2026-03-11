@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>LegkoBim_Revit_Monitoring</Name>
+        <Assembly>LegkoBim_Revit_Monitoring.dll</Assembly>
+        <FullClassName>LegkoBim_Revit_Monitoring.App</FullClassName>
+        <ClientId>d156228e-4b87-46b8-a702-a69bf990d61e</ClientId>
+        <VendorId>Khadour, Vasim. I-Nerva</VendorId>
+        <VendorDescription>Khadour, Vasim. +79032259176</VendorDescription>
+    </AddIn>
+</RevitAddIns>
