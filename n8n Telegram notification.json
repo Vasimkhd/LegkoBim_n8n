@@ -8,25 +8,12 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        208,
-        -112
+        512,
+        384
       ],
-      "id": "9575d68f-4532-4496-a7f6-5c2ef6bb9b00",
+      "id": "a469d8fb-d310-48c5-9743-e8d3ebb25072",
       "name": "Code in JavaScript",
       "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "jsCode": "return [\n  {\"name\": \"vasim.kh\",\n   \"projectPath\":\"C://123//Falafel.rvt\",\n   \"actionType\":\"grid-movement\",\n   \"actionObject\":\"A\"\n  }\n]"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        -896,
-        -128
-      ],
-      "id": "17ddba4c-06fe-4ddb-be03-6b425a2909c9",
-      "name": "Example json"
     },
     {
       "parameters": {
@@ -35,10 +22,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -528,
-        608
+        -224,
+        1104
       ],
-      "id": "a7ac8485-9e46-4934-a4cf-f23b99a43d45",
+      "id": "880d96c7-2dff-4cc4-97aa-3f46496741e8",
       "name": "users"
     },
     {
@@ -48,10 +35,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -528,
-        416
+        -224,
+        912
       ],
-      "id": "23c7e00b-90f8-45d9-96b2-a5f564432160",
+      "id": "5de89442-3dd3-43d0-9894-d7730c05cece",
       "name": "projects"
     },
     {
@@ -61,10 +48,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -528,
-        800
+        -224,
+        1296
       ],
-      "id": "97cb2a40-4b12-42c0-b04e-0584ae0aa2f2",
+      "id": "09f17433-1c8e-4dad-8208-906af72eff73",
       "name": "actionTypes"
     },
     {
@@ -78,18 +65,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        576,
-        -112
+        880,
+        384
       ],
-      "id": "b7aea9d2-4ef5-416f-8213-faf411527414",
+      "id": "36adf717-37ec-4cc1-9316-5268c1ab0291",
       "name": "Send a text message",
       "webhookId": "bf6290c7-413c-4f6a-a4af-ec887d7e80f4",
-      "credentials": {
-        "telegramApi": {
-          "id": "pIM9Zbq9dO7JEuTp",
-          "name": "Telegram account"
-        }
-      },
       "onError": "continueRegularOutput"
     },
     {
@@ -103,10 +84,10 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
       "position": [
-        -864,
-        160
+        -560,
+        656
       ],
-      "id": "2a1f0496-512a-4531-ba68-fd51146d76e0",
+      "id": "5a138429-7555-439a-96c6-9fe20aff70fe",
       "name": "Webhook",
       "webhookId": "59caaa63-b895-4480-8e4a-e83888ff8a3a",
       "onError": "continueRegularOutput"
@@ -118,58 +99,20 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -448,
-        -176
+        -144,
+        320
       ],
-      "id": "0d68878d-6644-49ce-bd85-e15239901c37",
+      "id": "f0dbe738-894a-4284-bfc0-f7d24c8f1d78",
       "name": "WebHookJson"
-    },
-    {
-      "parameters": {
-        "jsCode": "const usersArray = $items(\"users\").map(i => i.json);\nconst inputArray = $items(\"WebHookJson\").map(i => i.json);\nconst projectArray = $items(\"projects\").map(i => i.json);\nconst actionTypesArray = $items(\"actionTypes\").map(i => i.json);\n\nconst inputItem = inputArray[0];\n\nconst user = usersArray.find(x => x.rvtUsername === \"Alex\");\n\nreturn [\n  {\n    json: {\n      user\n    }\n  }\n];"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        -48,
-        -464
-      ],
-      "id": "2e6c87c7-a267-4ff6-a3d6-4335cac75c58",
-      "name": "Code in JavaScript1",
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "jsCode": "/// Вспомогательная функция для извлечения данных из JSON в массив.\nfunction asArray(node) {\n  if (!node) return [];\n  if (node.item) return node.item.map((i) => i.json);\n  if (node.json) return [node.json];\n  return [];\n}\n\n/// Получение данных из нодов.\nconst usersArray = asArray($node[\"users\"]);\nconst inputArray = asArray($node[\"WebHookJson\"]);\nconst projectArray = asArray($node[\"projects\"]);\nconst actionTypesArray = asArray($node[\"actionTypes\"]);\nconst inputItem = inputArray[0];\n/// Получение данные проектировщика.\nconst user = usersArray.find((x) => x.rvtUsername === inputItem.name);\n/// Получение проекта по пути к файлу.\nconst project = projectArray.find((x) =>\n  inputItem.projectPath.includes(x.path),\n);\n/// Получение типа действия на основе типа действия из отчёта.\nconst actionType = actionTypesArray.find(\n  (x) => x.actionType == inputItem.actionType,\n);\n/// Проверка, были ли найдены проект, проектировщик и тип действия.\nif (!user) {\n  throw new Error(`User with Name ${inputItem.Name} not found`);\n}\nif (!project) {\n  throw new Error(`project was not found for this path: ${inputItem.path}`);\n}\nif (!actionType) {\n  throw new Error(`action type not definied ${inputItem.actionType} `);\n}\n/// Имя проектировщика и его ChatID.\nconst userName = user.name;\nconst userChatId = user.telegramId;\n/// Имя проекта.\nconst projectName = project.name;\n/// Объект действия.\nconst objectType = inputItem.actionObject;\n/// Сообщение проектировщику.\nlet userMessage = actionType.userMessage;\n/// Добавление имени проектировщика, имени проекта и имени оси в сообщение.\nuserMessage = userMessage.replace(\"#name\", userName);\nuserMessage = userMessage.replace(\"#actionObject\", objectType);\nuserMessage = userMessage.replace(\"#project\", projectName);\n\n/// Сообщение админу или БИМ менеджеру \nlet adminMessage = actionType.adminMessage;\n/// Добавление имени проекта, имени оси и имени проектировщика в сообщение для администратора или BIM-менеджера.\nadminMessage = adminMessage.replace(\"#actionObject\", objectType);\nadminMessage = adminMessage.replace(\"#project\",projectName)\nadminMessage = adminMessage.replace(\"#name\", userName);\n\n/// Получение ChatID админа\\бим менеджера из таблицы пользователей по имени.\nconst adminChatId = usersArray.find((x) => x.name === \"Васим\").telegramId;\n\n/// Из этой функции мы возвращаем готовое сообщение проектировщику и его ChatID, а также сообщение системному администратору/BIM-менеджеру и его ChatID.\nreturn [\n  {\n    json: {\n      chatid: userChatId,\n      message: userMessage,\n    }\n  },\n  {\n    json:{\n       chatid: adminChatId,\n      message: adminMessage,\n    }\n  },\n];\n"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        -304,
-        -496
-      ],
-      "id": "3100961a-73ac-431a-b9bd-d63f955c32db",
-      "name": "Code in JavaScript2",
-      "onError": "continueRegularOutput"
     }
   ],
   "pinData": {},
   "connections": {
-    "Example json": {
-      "main": [
-        []
-      ]
-    },
     "users": {
       "main": [
         [
           {
             "node": "Code in JavaScript",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Code in JavaScript1",
             "type": "main",
             "index": 0
           }
@@ -183,11 +126,6 @@
             "node": "Code in JavaScript",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Code in JavaScript1",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -197,11 +135,6 @@
         [
           {
             "node": "Code in JavaScript",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Code in JavaScript1",
             "type": "main",
             "index": 0
           }
@@ -252,27 +185,21 @@
             "node": "Code in JavaScript",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Code in JavaScript1",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "f05eb48a-127f-422e-8cb2-5f6be8f93132",
+  "versionId": "073d6777-dd6e-46ab-be7a-b251fab522e0",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "59ebd95a7c812d05117852ac6b258fc4b2dbe791cb8dffd9ce0c93af5d8ad40c"
+    "instanceId": "a6623656f06805ddc47f3d7fdc4c0377ab1cdce8bfa388b2e15d2a22454e3990"
   },
-  "id": "Oyv92bqo8pnJ4wC0",
+  "id": "kqvI8C4RIiowyqNT",
   "tags": []
 }

@@ -80,3 +80,6 @@ $RECYCLE.BIN/
 
 # JetBrains
 *.sln.iml
+
+# n8n 
+n8n-data/
